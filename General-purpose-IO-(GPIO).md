@@ -41,26 +41,24 @@ lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio500 -> ../../devices/pci0000:00/00
 lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio501 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio501
 lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio502 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio502
 lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio503 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio503
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio504 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio504
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio505 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio505
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio506 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio506
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio507 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio507
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio508 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio508
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio509 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio509
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio510 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio510
-lrwxrwxrwx  1 root root    0 Jan 26 12:24 gpio511 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpiochip0/gpio/gpio511
-lrwxrwxrwx  1 root root    0 Jan 26 12:20 gpiochip496 -> ../../devices/pci0000:00/0000:00:1f.3/i2c-7/7-0027/gpio/gpiochip496
 --w-------  1 root root 4096 Jan 26 12:09 unexport
 root@ark2121v:~#
 ```
 
+Please note that the upper 8 GPIO pins (504 upwards) are not available via an external connector.
+
 ### GPIO pin mapping
 
+Input:
 * DI 0 => gpio503
 * DI 1 => gpio502
 * DI 2 => gpio501
 * DI 3 => gpio500
 * DI 4 => gpio499
 * DI 5 => gpio498
+ 
+Output:
 * DO 0 => gpio497
 * DO 1 => gpio496
+
+When using the PCA9555 module all pins are initialized as input pins. On the ARK-2121V IO board the ports D0 and D1 are protected by a diode and can never be used as input pins. One has to apply the appropriate direction via `echo out > direction`.
