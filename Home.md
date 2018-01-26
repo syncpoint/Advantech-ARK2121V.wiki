@@ -22,5 +22,35 @@ root@ark2121v:/# i2cdetect -y 7
 70: -- -- -- -- -- -- -- --
 ```
 
-The device id if the accelerometer is `0x1d`.
+The device id of the accelerometer is `0x1d`.
 
+### Enabling the accelerometer
+In order to allow access to the accelerometer from userspace one need to create a new device:
+
+```bash
+root@ark2121v:/# echo adxl34x 0x1d > /sys/bus/i2c/devices/i2c-7/new_device
+```
+After completing successfully a new device has been created: `/sys/bus/i2c/devices/i2c-7/7-001d/`
+
+### Enable at boot time and make device accessible to users
+Ubuntu executes scripts from `/etc/rc.local` as user root. In order to enable the ADXL345 accelerometer and make it accessible to users we can use a simple shell script and run it at boot time:
+
+```bash
+#!/bin/sh
+## /usr/local/bin/create-adxl345-device.sh ##
+
+I2C_7_SYSFS=/sys/bus/i2c/devices/i2c-7
+I2C_ADXL345_ADDRESS=0x1d
+
+if [ ! -d $I2C_7_SYSFS ]; then
+        /usr/bin/systemd-cat -t "adxl345_init" /usr/bin/echo "i2c-7 device does not exist"
+        exit 2
+fi
+
+echo adxl34x $I2C_ADXL345_ADDRESS > $I2C_7_SYSFS/new_device
+chgrp -R i2c  $I2C_7_SYSFS/7-001d/
+``` 
+
+Make sure the script is owned by root `chown root:root /usr/local/bin/create-adxl345-device.sh` and make it executable `chmod ug+x /usr/local/bin/create-adxl345-device.sh`. 
+
+Edit `/etc/rc.local` and add `/usr/local/bin/create-adxl345-device.sh`. After a reboot all users that are members of the `i2c` group may now access the accelerometer.
