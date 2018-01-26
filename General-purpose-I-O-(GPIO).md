@@ -23,7 +23,7 @@ lrwxrwxrwx  1 root root    0 Jan 26 12:19 gpiochip496 -> ../../devices/pci0000:0
 
 ## Export GPIO pins to sysfs
 
-Now the 16 GPIO pins can be made available to the sysfs. Please note that only 8 pins are accessible.
+Now the 16 GPIO pins can be made available to the sysfs. Please note that only 8 pins are accessible. Repeat the following command for every pin you want to use:
 
 ```echo 496 > /sys/class/gpio/gpiochip496```
 
