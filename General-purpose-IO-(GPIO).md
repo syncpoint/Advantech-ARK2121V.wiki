@@ -92,3 +92,31 @@ When using the PCA9555 module all pins are initialized as input pins. On the ARK
 
 ## Interrupt support
 To our knowledge interrupt support for the PCA955 is not available! Once again polling is required :-(
+
+## Enable at boot time and make device accessible to users
+Ubuntu executes scripts from `/etc/rc.local` as user root. In order to enable the PCA9555 and make it accessible to users we can use a simple shell script and run it at boot time:
+
+```bash
+#!/bin/sh
+## /usr/local/bin/create-pca9555-device.sh ##
+
+I2C_7_SYSFS=/sys/bus/i2c/devices/i2c-7
+I2C_PCA9555_ADDRESS=0x27
+
+if [ ! -d $I2C_7_SYSFS ]; then
+    echo "i2c-7 device does not exist"
+    exit 2
+fi
+
+echo pca9555 $I2C_PCA9555_ADDRESS > $I2C_7_SYSFS/new_device
+chgrp -R i2c  $I2C_7_SYSFS/7-0027/
+
+for pin in `seq 496 503`;
+do
+    echo $pin > /sys/class/gpio/gpiochip496
+done 
+``` 
+
+Make sure the script is owned by root `chown root:root /usr/local/bin/create-adxl345-device.sh` and make it executable `chmod ug+x /usr/local/bin/create-adxl345-device.sh`. 
+
+Edit `/etc/rc.local` and add `/usr/local/bin/create-adxl345-device.sh`. After a reboot all users that are members of the `i2c` group may now access the accelerometer.
