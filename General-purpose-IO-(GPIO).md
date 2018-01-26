@@ -111,10 +111,18 @@ fi
 echo pca9555 $I2C_PCA9555_ADDRESS > $I2C_7_SYSFS/new_device
 chgrp -R i2c  $I2C_7_SYSFS/7-0027/
 
+## export lower 8 GPIO pins and allow access for i2c group
 for pin in `seq 496 503`;
 do
-    echo $pin > /sys/class/gpio/gpiochip496
-done 
+    echo $pin > /sys/class/gpio/export
+    chgrp -R i2c /sys/class/gpio/gpio$pin
+done
+
+## switch DO pins into "out" mode
+for pin in `seq 502 503`;
+do
+    echo out > /sys/class/gpio/gpio$pin/direction
+done
 ``` 
 
 Make sure the script is owned by root `chown root:root /usr/local/bin/create-adxl345-device.sh` and make it executable `chmod ug+x /usr/local/bin/create-adxl345-device.sh`. 
