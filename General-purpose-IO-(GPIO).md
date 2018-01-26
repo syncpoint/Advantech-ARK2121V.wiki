@@ -53,3 +53,14 @@ lrwxrwxrwx  1 root root    0 Jan 26 12:20 gpiochip496 -> ../../devices/pci0000:0
 --w-------  1 root root 4096 Jan 26 12:09 unexport
 root@ark2121v:~#
 ```
+
+### GPIO pin mapping
+
+DI 0 => gpio503
+DI 1 => gpio502
+DI 2 => gpio501
+DI 3 => gpio500
+DI 4 => gpio499
+DI 5 => gpio498
+DO 0 => gpio497
+DO 1 => gpio496
