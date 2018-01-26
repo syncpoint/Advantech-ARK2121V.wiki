@@ -66,3 +66,6 @@ Output:
 * DO 1 => gpio496
 
 When using the PCA9555 module all pins are initialized as input pins. On the ARK-2121V IO board the ports D0 and D1 are protected by a diode and can never be used as input pins. One has to apply the appropriate direction via `echo out > direction`.
+
+## Interrupt support
+... is not available!
