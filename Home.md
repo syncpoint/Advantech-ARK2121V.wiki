@@ -55,7 +55,12 @@ Make sure the script is owned by root `chown root:root /usr/local/bin/create-adx
 
 Edit `/etc/rc.local` and add `/usr/local/bin/create-adxl345-device.sh`. After a reboot all users that are members of the `i2c` group may now access the accelerometer.
 
+### ADXL345 wiring
+
 ### Using nodejs to interact with the accelerometer
+We are building a crash sensor with nodejs. Since the interrupt lines for the accelerometer are not wired to any GPIO we need to do cyclic polling. On one hand polling is quite expensive with regard to CPU utilization so we are forced to choose a corresponding duration for the polling interval. On the other hand we don't want to miss a single value from the accelerometer. Employing the FIFO buffer of the accelerometer we are able to use polling (approximately every 400ms ) and still do not miss any g-force value.
+
+Please see our modified version of 
 
 ### ADXL345 Data Sheet and Application Manuals
 
