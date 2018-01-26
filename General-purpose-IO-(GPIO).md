@@ -1,10 +1,26 @@
 # PCA9555 16-bit I2C-bus and SMBus I/O port with interrupt
-The external GPIO pins on the ARK-2121V are connected to a [NXP PCA9533](https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf) I/O chip.
+The external GPIO pins on the ARK-2121V are connected to a [NXP PCA9555](https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf) I/O chip.
 
-## Detecting the PCA9533 base address
+## Detecting the PCA9555 base address
 
+To probe the PCA9555 use the `i2cdetect` tool:
 
-## Instantiate a new device for PCA9533
+```bash
+root@ark2121v:/# i2cdetect -y 7
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+00:          -- -- -- -- -- 08 -- -- -- -- -- -- --
+10: -- -- -- -- -- -- -- -- 18 -- -- -- -- 1d -- --
+20: -- -- -- -- -- -- -- 27 -- -- -- -- -- -- -- --
+30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+50: 50 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+70: -- -- -- -- -- -- -- --
+```
+
+The device id of the GPIOchip is `0x27`.
+
+## Instantiate a new device for PCA9555
 
 `echo pca9555 0x27 > /sys/bus/i2c/devices/i2c-7/new_device`
 
@@ -14,7 +30,9 @@ Output from `dmesg`
 [  720.445516] pca953x 7-0027: interrupt support not compiled in
 [  720.445615] i2c i2c-7: new_device: Instantiated device pca9555 at 0x27
 ```
+
 Listing the content of `sys/class/gpio` shows a new gpio chip:
+
 ```bash
 root@ark2121v:/# ls -all /sys/class/gpio/
 total 0
@@ -29,7 +47,12 @@ lrwxrwxrwx  1 root root    0 Jan 26 12:19 gpiochip496 -> ../../devices/pci0000:0
 
 Now the 16 GPIO pins can be made available to the sysfs. Please note that only 8 pins are accessible, 6 pins are wired as input pins, 2 are output pins. Repeat the following command for every pin you want to use:
 
-```echo 496 > /sys/class/gpio/gpiochip496```
+```
+echo 496 > /sys/class/gpio/gpiochip496
+echo 497 > /sys/class/gpio/gpiochip496
+echo 498 > /sys/class/gpio/gpiochip496
+...
+```
 
 ```bash
 root@ark2121v:~# ls -all /sys/class/gpio/
