@@ -1,5 +1,5 @@
 # ADXL345 Accelerometer
-Advantech uses an ADXL345 3-axis accelerometer from Analog Devices. It is connected to the i801 i2c bus. Please load the i2c_i801 kernel module prior to any other action.
+Advantech uses an ADXL345 3-axis accelerometer from Analog Devices. It is connected to the i801 i2c bus. Please load the [i2c_i801 kernel module](./i2c_i801-kernel-module) prior to any other action.
 
 ## Detecting the accelerometer
 After loading the `i2c_i801` module (either at during system startup or applying `modprobe i2c_i801`) a new i2c bus with id 7 shows up in `/sys/bus/i2c/devices`. To probe the ADXL345 use the `i2cdetect` tool:
