@@ -50,7 +50,7 @@ Make sure the script is owned by root `chown root:root /usr/local/bin/create-adx
 
 Edit `/etc/rc.local` and add `/usr/local/bin/create-adxl345-device.sh`. After a reboot all users that are members of the `i2c` group may now access the accelerometer.
 
-## ADXL345 wiring
+## Interrupt support
 Sadly it seems that Advantech decided not to connect any of the ADXL345 interrupt outputs to a GPIO input of the processor. To our knowledge there is no way to use the interrupt lines and execute a handler.
 
 ## Using nodejs to interact with the accelerometer
