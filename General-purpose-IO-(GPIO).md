@@ -125,6 +125,6 @@ do
 done
 ``` 
 
-Make sure the script is owned by root `chown root:root /usr/local/bin/create-adxl345-device.sh` and make it executable `chmod ug+x /usr/local/bin/create-adxl345-device.sh`. 
+Make sure the script is owned by root `chown root:root /usr/local/bin/create-pca9555-device.sh` and make it executable `chmod ug+x /usr/local/bin/create-pca9555-device.sh`. 
 
-Edit `/etc/rc.local` and add `/usr/local/bin/create-adxl345-device.sh`. After a reboot all users that are members of the `i2c` group may now access the accelerometer.
+Edit `/etc/rc.local` and add `/usr/local/bin/create-pca9555-device.sh`. After a reboot all users that are members of the `i2c` group may now access the GPIO pins.
