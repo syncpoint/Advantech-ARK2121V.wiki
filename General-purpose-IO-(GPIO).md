@@ -1,4 +1,8 @@
+# PCA9555 16-bit I2C-bus and SMBus I/O port with interrupt
 The external GPIO pins on the ARK-2121V are connected to a [NXP PCA9533](https://www.nxp.com/docs/en/data-sheet/PCA9555.pdf) I/O chip.
+
+## Detecting the PCA9533 base address
+
 
 ## Instantiate a new device for PCA9533
 
