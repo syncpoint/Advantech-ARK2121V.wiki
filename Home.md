@@ -1,1 +1,1 @@
-Sadly Advantech does not officialy support Linux on their ARK-2121V In-Vehicle PC. We've sent a considerable amount of time to make the accelerometer, the GPIO and the GPS receiver work with (almost any) Linux distribution. 
+Sadly Advantech does not officialy support Linux on their ARK-2121V In-Vehicle PC. We've spent a considerable amount of time to make the accelerometer, the GPIO and the GPS receiver work with (almost any) Linux distribution. 
