@@ -56,11 +56,11 @@ root@ark2121v:~#
 
 ### GPIO pin mapping
 
-DI 0 => gpio503
-DI 1 => gpio502
-DI 2 => gpio501
-DI 3 => gpio500
-DI 4 => gpio499
-DI 5 => gpio498
-DO 0 => gpio497
-DO 1 => gpio496
+* DI 0 => gpio503
+* DI 1 => gpio502
+* DI 2 => gpio501
+* DI 3 => gpio500
+* DI 4 => gpio499
+* DI 5 => gpio498
+* DO 0 => gpio497
+* DO 1 => gpio496
